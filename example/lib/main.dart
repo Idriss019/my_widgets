@@ -170,8 +170,59 @@ class _MyHomePageState extends State<MyHomePage> {
                 ],
               ),
               const SizedBox(height: 32),
+
+              // Directory Files Example
+              const Text(
+                'Directory Files',
+                style: TextStyle(fontSize: 24, fontWeight: FontWeight.bold),
+              ),
+              const SizedBox(height: 16),
+              ElevatedButton(
+                onPressed: () {
+                  Navigator.push(
+                    context,
+                    MaterialPageRoute(
+                      builder: (context) => const DirectoryFilesDemo(),
+                    ),
+                  );
+                },
+                child: const Text('Open Directory Files Demo'),
+              ),
+              const SizedBox(height: 32),
             ],
           ),
+        ),
+      ),
+    );
+  }
+}
+
+/// Demo page for DirectoryFiles widget
+class DirectoryFilesDemo extends StatelessWidget {
+  const DirectoryFilesDemo({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(
+        title: const Text('Directory Files Demo'),
+        backgroundColor: Theme.of(context).colorScheme.inversePrimary,
+      ),
+      body: DirectoryFiles(
+        rootItem: MenuItem.createSample(),
+        onItemSelected: (item) {
+          ScaffoldMessenger.of(context).showSnackBar(
+            SnackBar(content: Text('Selected: ${item.name}')),
+          );
+        },
+        onDirectoryChanged: (item) {
+          print('Navigated to: ${item.name}');
+        },
+        style: const DirectoryFilesStyle(
+          textColor: Colors.black87,
+          linkColor: Colors.blue,
+          folderColor: Colors.orange,
+          fileColor: Colors.grey,
         ),
       ),
     );
