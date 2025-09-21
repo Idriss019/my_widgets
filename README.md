@@ -11,6 +11,7 @@ A collection of useful Flutter widgets for common UI patterns and interactions.
 - **ExpandableText** - A text widget that can be expanded and collapsed
 - **SlideInAnimation** - Widgets for slide-in animations from different directions
 - **StaggeredSlideInAnimation** - Sequential slide-in animations for lists
+- **DirectoryFiles** - A hierarchical directory browser widget with navigation
 
 ## Installation
 
@@ -132,6 +133,27 @@ StaggeredSlideInAnimation(
     Widget2(),
     Widget3(),
   ],
+)
+```
+
+### DirectoryFiles
+
+A hierarchical directory browser widget with navigation:
+
+```dart
+DirectoryFiles(
+  rootItem: MenuItem.createSample(),
+  onItemSelected: (item) {
+    print('Selected: ${item.name}');
+  },
+  onDirectoryChanged: (item) {
+    print('Navigated to: ${item.name}');
+  },
+  style: DirectoryFilesStyle(
+    textColor: Colors.black87,
+    folderColor: Colors.orange,
+    fileColor: Colors.grey,
+  ),
 )
 ```
 
