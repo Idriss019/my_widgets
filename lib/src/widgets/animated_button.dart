@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import "package:flutter/material.dart";
 
 /// A customizable animated button with scale and color animations.
 class AnimatedButton extends StatefulWidget {
